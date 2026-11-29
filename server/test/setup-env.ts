@@ -1,0 +1,9 @@
+process.env.NODE_ENV = 'test';
+process.env.JWT_SECRET = 'test-jwt-secret';
+process.env.OPENAI_API_KEY = 'test-openai-key';
+process.env.LEMON_SQUEEZY_WEBHOOK_SECRET = 'test-webhook-secret';
+process.env.LEMON_SQUEEZY_STORE_ID = '12345';
+process.env.LEMON_SQUEEZY_ANNUAL_VARIANT_ID = '2064330';
+process.env.LEMON_SQUEEZY_DISCOUNT_LOW = 'TEST-LOW';
+process.env.LEMON_SQUEEZY_DISCOUNT_MID = 'TEST-MID';
+process.env.LEMON_SQUEEZY_DISCOUNT_HIGH = 'TEST-HIGH';

@@ -1,0 +1,34 @@
+# Starts the PriceParity API with its own MongoDB: `docker compose up --build`.
+# Secrets come from server/.env (copy server/.env.example); none are written here.
+services:
+  api:
+    build: ./server
+    env_file:
+      - path: ./server/.env
+        required: true
+    environment:
+      # Use the MongoDB container below, whatever MONGO_URI says in server/.env.
+      MONGO_URI: mongodb://mongo:27017/priceparity
+      PORT: "5000"
+      # Only this container's own proxy sits in front of the app locally.
+      TRUST_PROXY_HOPS: "0"
+    ports:
+      - "5000:5000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  mongo-data:

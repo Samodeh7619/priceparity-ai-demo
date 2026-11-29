@@ -1,0 +1,8 @@
+# Keep secrets, local installs and test output out of the image.
+.env
+.env.*
+!.env.example
+node_modules
+coverage
+test
+*.log

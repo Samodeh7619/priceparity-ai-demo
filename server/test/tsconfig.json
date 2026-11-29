@@ -1,0 +1,9 @@
+{
+  // Type-checks the tests (and the code they import) without changing how the server is built.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["./**/*.ts", "../src/**/*.ts"]
+}
