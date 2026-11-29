@@ -34,7 +34,11 @@ export async function applySubscriptionEvent(userId: string, eventName: string, 
         {
             _id: userId,
             refundedSubscriptionId: { $ne: String(subscription.id) },
-            $or: [{ subscriptionUpdatedAt: { $exists: false } }, { subscriptionUpdatedAt: { $lt: updatedAt } }],
+            $or: [
+            { subscriptionUpdatedAt: { $exists: false } },
+            { subscriptionUpdatedAt: null },
+            { subscriptionUpdatedAt: { $lt: updatedAt } },
+            ],
         },
         {
             ...accessForSubscription(eventName, subscription.attributes),
